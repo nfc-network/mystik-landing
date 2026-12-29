@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <!-- viewport-fit=cover lets the site use the full phone/TV screen (notches included) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Mystik Grove</title>
+  <meta name="description" content="Mystik Grove: aesthetics, product knowledge, and the four Mystik elements." />
+  <meta name="theme-color" content="#C9E0E4" />
+
+  <!-- CUSTOMIZE: browser-tab icon (uses your logo) -->
+  <link rel="icon" href="assets/logo.png" />
+
+  <!-- CUSTOMIZE: font. Swap "Manrope" for any Google Font, then update font-family in css/style.css -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       INTRO SPLASH
+       CUSTOMIZE: text in the h1 / p below. To skip the intro entirely,
+       set SHOW_INTRO to false in js/main.js.
+       ============================================================ -->
+  <div id="intro" class="intro">
+    <div class="intro-inner">
+      <div class="intro-logo-wrap">
+        <!-- CUSTOMIZE: swap assets/logo.png for another logo file -->
+        <img src="assets/logo.png" alt="Mystik Grove logo" class="intro-logo" />
+      </div>
+      <h1 class="intro-title">Welcome to Mystik Grove</h1>
+      <p class="intro-sub">Where the elements meet aesthetics.</p>
+      <button class="btn btn-primary intro-btn" id="introContinue" type="button">Continue</button>
+    </div>
+  </div>
+  <!-- Light veil that fades in after "Continue", then fades out to reveal the site -->
+  <div class="fade-veil" id="fadeVeil" aria-hidden="true"></div>
+
+  <!-- Blurred, color-shifting background. Colors are changed by js/main.js as you scroll the carousels -->
+  <div class="ambient" aria-hidden="true">
+    <span class="blob b1"></span>
+    <span class="blob b2"></span>
+    <span class="blob b3"></span>
+  </div>
+
+  <!-- ============================================================
+       NAVBAR
+       - Hides with a fade-up when you scroll down, returns when you scroll up
+       - Logo + links sit on the right; burger menu on phones
+       CUSTOMIZE: link names/targets below, and the contact link target.
+       ============================================================ -->
+  <header class="navbar" id="navbar">
+    <nav class="nav-inner" aria-label="Main navigation">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#top">Main page</a></li>
+        <li><a href="#elements">Elements</a></li>
+        <li><a href="#grove">Mystik Grove</a></li>
+        <!-- CUSTOMIZE: "#contact" scrolls to the Contact section at the bottom.
+             To use an email instead, change it to href="mailto:your@email.com" -->
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <!-- DARK MODE TOGGLE
+           To REMOVE dark mode if it looks bad: delete this button, the initTheme()
+           call in js/main.js, and the [data-theme="dark"] block in css/style.css. -->
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+
+      <a href="#top" class="brand" aria-label="Mystik Grove home">
+        <img src="assets/logo.png" alt="Mystik Grove" />
+      </a>
+
+      <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ============================================================
+         HERO / MAIN PAGE
+         CUSTOMIZE: headline, lead text, and button labels.
+         ============================================================ -->
+    <section class="hero" id="top">
+      <p class="eyebrow reveal">Aesthetics · Training · The Four Elements</p>
+      <h1 class="hero-title reveal">
+        <strong>Where the elements</strong><br />
+        <span>meet aesthetics.</span>
+      </h1>
+      <p class="hero-lead reveal">Explore our four elements, discover our aesthetic products, and book a training session with our team.</p>
+      <div class="hero-actions reveal">
+        <a class="btn btn-primary" href="#elements">Explore the elements</a>
+        <a class="btn btn-ghost" href="#training">Book training</a>
+      </div>
+      <a class="scroll-cue" href="#elements" aria-label="Scroll down"></a>
+    </section>
+
+    <!-- ============================================================
+         FOUR ELEMENTS CAROUSEL
+         How it works: the card in the middle is sharp and full size.
+         Cards to the left and right blur and shrink. The background
+         color changes to match the centered card.
+
+         CUSTOMIZE each card:
+         - data-ambient="#hex"   -> background color when this card is centered
+         - style="--card-color"  -> icon circle and accent color on the card
+         - data-open="key"       -> must match a key in ELEMENTS in js/main.js
+         - the title, tag and paragraph text
+         ============================================================ -->
+    <section class="section elements" id="elements">
+      <header class="section-head reveal">
+        <p class="eyebrow">The Four Elements</p>
+        <h2>Choose your element</h2>
+        <p>Scroll sideways, drag, or use the arrows. Tap Explore to see what each element is about.</p>
+      </header>
+
+      <div class="carousel reveal">
+        <div class="focus-track" id="elementTrack" tabindex="0" aria-label="Elements carousel">
+
+          <!-- EARTH: Mystik Grove -->
+          <article class="focus-card" data-ambient="#92B4B7" style="--card-color:#92B4B7">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 40 40"><path d="M9 31c0-13 8-21 22-22-1 14-8 22-22 22z"/><path d="M9 31 22 18"/></svg>
+            </div>
+            <p class="card-tag">Earth</p>
+            <h3>Mystik Grove</h3>
+            <p class="card-text">Aesthetics, training and care rooted in nature.</p>
+            <button class="btn btn-primary" type="button" data-open="earth">Explore</button>
+          </article>
+
+          <!-- FIRE: Mystik Energy -->
+          <article class="focus-card" data-ambient="#14585D" style="--card-color:#14585D">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 40 40"><path d="M20 4c4 6 8 9 8 15a8 8 0 0 1-16 0c0-4 2-6 3-8 1 3 2 4 4 4-1-4 0-8 1-11z"/></svg>
+            </div>
+            <p class="card-tag">Fire</p>
+            <h3>Mystik Energy</h3>
+            <p class="card-text">Warmth, vitality and the spark you need to glow.</p>
+            <button class="btn btn-primary" type="button" data-open="fire">Explore</button>
+          </article>
+
+          <!-- WIND: Mystik Industries -->
+          <article class="focus-card" data-ambient="#C9E0E4" style="--card-color:#C9E0E4">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 40 40"><path d="M4 16h18a4 4 0 1 0-4-4M4 24h24a4 4 0 1 1-4 4M4 20h12"/></svg>
+            </div>
+            <p class="card-tag">Wind</p>
+            <h3>Mystik Industries</h3>
+            <p class="card-text">Movement, innovation and fresh direction forward.</p>
+            <button class="btn btn-primary" type="button" data-open="wind">Explore</button>
+          </article>
+
+          <!-- WATER: Mystik Tides -->
+          <article class="focus-card" data-ambient="#064D53" style="--card-color:#064D53">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 40 40"><path d="M20 4s-9 11-9 18a9 9 0 0 0 18 0c0-7-9-18-9-18z"/></svg>
+            </div>
+            <p class="card-tag">Water</p>
+            <h3>Mystik Tides</h3>
+            <p class="card-text">Flow, hydration and renewal, wave by wave.</p>
+            <button class="btn btn-primary" type="button" data-open="water">Explore</button>
+          </article>
+
+        </div>
+
+        <div class="carousel-controls">
+          <button class="ctrl-btn" type="button" data-prev aria-label="Previous">&larr;</button>
+          <span class="counter" data-counter>01 / 04</span>
+          <button class="ctrl-btn" type="button" data-next aria-label="Next">&rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         MYSTIK GROVE (EARTH): AESTHETICS PRODUCTS
+         CUSTOMIZE: the product cards below are placeholders.
+         To add a real product:
+           1. Put the image in assets/products/ (e.g. assets/products/botox.png)
+           2. Replace the <span> inside .product-img with:
+              <img src="assets/products/botox.png" alt="Product name" />
+           3. Change the category (data-category), name and description.
+         Categories used by the filter buttons: injectables, peptides, topical
+         ============================================================ -->
+    <section class="section grove" id="grove">
+      <header class="section-head reveal">
+        <p class="eyebrow">Mystik Grove · Earth</p>
+        <h2>Aesthetics &amp; Care</h2>
+        <p>Injectables, peptides and topical solutions, curated by our team.</p>
+      </header>
+
+      <div class="chips reveal" role="group" aria-label="Filter products">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">All Products</button>
+        <button class="chip" type="button" data-filter="injectables" aria-pressed="false">Injectables</button>
+        <button class="chip" type="button" data-filter="peptides" aria-pressed="false">Peptides</button>
+        <button class="chip" type="button" data-filter="topical" aria-pressed="false">Topical Solutions</button>
+      </div>
+
+      <div class="carousel reveal">
+        <div class="focus-track" id="productTrack" tabindex="0" aria-label="Products carousel">
+
+          <article class="focus-card product-card" data-category="injectables" data-ambient="#92B4B7">
+            <div class="product-img"><span>Image coming soon</span></div>
+            <p class="card-tag">Injectables</p>
+            <h3>Product name</h3>
+            <p class="card-text">Short description: what it is and who it is for.</p>
+          </article>
+          <article class="focus-card product-card" data-category="injectables" data-ambient="#92B4B7">
+            <div class="product-img"><span>Image coming soon</span></div>
+            <p class="card-tag">Injectables</p>
+            <h3>Product name</h3>
+            <p class="card-text">Short description: what it is and who it is for.</p>
+          </article>
+
+          <article class="focus-card product-card" data-category="peptides" data-ambient="#C9E0E4">
+            <div class="product-img"><span>Image coming soon</span></div>
+            <p class="card-tag">Peptides</p>
+            <h3>Product name</h3>
+            <p class="card-text">Short description: what it is and who it is for.</p>
+          </article>
+          <article class="focus-card product-card" data-category="peptides" data-ambient="#C9E0E4">
+            <div class="product-img"><span>Image coming soon</span></div>
+            <p class="card-tag">Peptides</p>
+            <h3>Product name</h3>
+            <p class="card-text">Short description: what it is and who it is for.</p>
+          </article>
+
+          <article class="focus-card product-card" data-category="topical" data-ambient="#14585D">
+            <div class="product-img"><span>Image coming soon</span></div>
+            <p class="card-tag">Topical Solutions</p>
+            <h3>Product name</h3>
+            <p class="card-text">Short description: what it is and who it is for.</p>
+          </article>
+          <article class="focus-card product-card" data-category="topical" data-ambient="#14585D">
+            <div class="product-img"><span>Image coming soon</span></div>
+            <p class="card-tag">Topical Solutions</p>
+            <h3>Product name</h3>
+            <p class="card-text">Short description: what it is and who it is for.</p>
+          </article>
+
+        </div>
+
+        <div class="carousel-controls">
+          <button class="ctrl-btn" type="button" data-prev aria-label="Previous product">&larr;</button>
+          <span class="counter" data-counter>01 / 06</span>
+          <button class="ctrl-btn" type="button" data-next aria-label="Next product">&rarr;</button>
+        </div>
+      </div>
+
+      <!-- ==========================================================
+           PRODUCT KNOWLEDGE: CAREERS & AESTHETICS (BOOKING)
+           A simple 3-step booking flow. Clients pick a training,
+           a date and a time, then send their details.
+           CUSTOMIZE: training options (data-value), time slots and
+           the email address in js/main.js (CONFIG).
+           ========================================================== -->
+      <div class="subsection" id="training">
+        <header class="section-head reveal">
+          <p class="eyebrow">Product Knowledge</p>
+          <h2>Careers &amp; Aesthetics</h2>
+          <p>Book a training session directly with us. Pick a program, a day and a time.</p>
+        </header>
+
+        <form class="booking reveal" id="bookingForm" novalidate>
+          <div class="panel">
+            <p class="step-label">1 · Choose a training</p>
+            <div class="opt-grid" id="trackOpts">
+              <!-- CUSTOMIZE: change the labels or add more options (keep data-value the same as the label) -->
+              <button class="opt" type="button" data-value="Aesthetician Training" aria-pressed="false">Aesthetician Training</button>
+              <button class="opt" type="button" data-value="Injectables Certification" aria-pressed="false">Injectables Certification</button>
+              <button class="opt" type="button" data-value="Peptide Knowledge" aria-pressed="false">Peptide Knowledge</button>
+              <button class="opt" type="button" data-value="Careers Consultation" aria-pressed="false">Careers Consultation</button>
+            </div>
+
+            <p class="step-label">2 · Pick a date</p>
+            <div class="date-row" id="dateRow"></div>
+
+            <p class="step-label">3 · Pick a time</p>
+            <div class="opt-grid time-grid" id="timeGrid"></div>
+          </div>
+
+          <div class="panel">
+            <p class="step-label">Your booking</p>
+            <div class="summary">
+              <div class="summary-row"><span>Training</span><strong id="sumTrack">Not selected</strong></div>
+              <div class="summary-row"><span>Date</span><strong id="sumDate">Not selected</strong></div>
+              <div class="summary-row"><span>Time</span><strong id="sumTime">Not selected</strong></div>
+            </div>
+
+            <div class="field">
+              <label for="bName">Full name</label>
+              <input id="bName" name="name" type="text" autocomplete="name" />
+            </div>
+            <div class="field">
+              <label for="bEmail">Email</label>
+              <input id="bEmail" name="email" type="email" autocomplete="email" />
+            </div>
+            <div class="field">
+              <label for="bPhone">Phone (optional)</label>
+              <input id="bPhone" name="phone" type="tel" autocomplete="tel" />
+            </div>
+            <div class="field">
+              <label for="bNotes">Notes (optional)</label>
+              <textarea id="bNotes" name="notes" rows="3"></textarea>
+            </div>
+
+            <!-- CUSTOMIZE: this sends an email request. To use a real scheduler (Calendly, Google
+                 Calendar booking page, or your own backend) replace the submit handler in js/main.js -->
+            <button class="btn btn-primary full" type="submit">Request booking</button>
+            <p class="form-msg" id="formMsg" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CONTACT
+         CUSTOMIZE: replace the placeholder email, phone, address and hours.
+         ============================================================ -->
+    <section class="section contact" id="contact">
+      <header class="section-head reveal">
+        <p class="eyebrow">Contact</p>
+        <h2>Let's talk.</h2>
+        <p>Questions, partnerships, or a training plan built around you? Reach out.</p>
+      </header>
+
+      <div class="contact-grid reveal">
+        <!-- CUSTOMIZE: your email -->
+        <a class="panel contact-card" href="mailto:your@email.com">
+          <span class="card-tag">Email</span>
+          <strong>your@email.com</strong>
+        </a>
+        <!-- CUSTOMIZE: your phone number (keep the +63 format for tel: links) -->
+        <a class="panel contact-card" href="tel:+630000000000">
+          <span class="card-tag">Phone</span>
+          <strong>+63 XXX XXX XXXX</strong>
+        </a>
+        <!-- CUSTOMIZE: your address -->
+        <div class="panel contact-card">
+          <span class="card-tag">Visit</span>
+          <strong>Your address here</strong>
+        </div>
+        <!-- CUSTOMIZE: your business hours -->
+        <div class="panel contact-card">
+          <span class="card-tag">Hours</span>
+          <strong>Mon to Sat, 9:00 to 18:00</strong>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>&copy; <span id="year"></span> Mystik Grove. All rights reserved.</p>
+  </footer>
+
+  <!-- BACK TO TOP: fixed on the right side, appears after you scroll down -->
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">&uarr;</button>
+
+  <!-- ============================================================
+       ELEMENT POP-UP (opens when you press Explore)
+       The canvas draws the particle effect (dust, fire, wind, water).
+       ============================================================ -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modalTitle">
+    <canvas class="fx-canvas" id="fxCanvas"></canvas>
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Close">&times;</button>
+      <p class="modal-tag" id="modalTag"></p>
+      <h3 id="modalTitle"></h3>
+      <p class="modal-text" id="modalText"></p>
+      <a class="btn btn-primary" id="modalCta" href="#">Continue</a>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
